@@ -1,0 +1,40 @@
+# Turborepo
+.turbo
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Rust / Soroban
+target/
+*.wasm
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Mock database (generated at runtime, keep the seed file)
+packages/backend/src/data/escrows.json
+
+# TypeScript
+*.tsbuildinfo
