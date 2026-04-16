@@ -1,4 +1,4 @@
-import { xdr, TransactionEnvelope } from '@stellar/stellar-sdk';
+import { xdr } from '@stellar/stellar-sdk';
 
 /**
  * XdrHandler — Utility wrapper around @stellar/stellar-sdk XDR decoding.
@@ -16,7 +16,7 @@ export class XdrHandler {
    * @returns Decoded transaction envelope as a plain object
    */
   static decodeTransactionEnvelope(xdrString: string): Record<string, unknown> {
-    const envelope = TransactionEnvelope.fromXDR(xdrString, 'base64');
+    const envelope = xdr.TransactionEnvelope.fromXDR(xdrString, 'base64');
     return envelope.toXDR('base64') === xdrString
       ? { raw: xdrString, decoded: JSON.parse(JSON.stringify(envelope)) }
       : { decoded: JSON.parse(JSON.stringify(envelope)) };

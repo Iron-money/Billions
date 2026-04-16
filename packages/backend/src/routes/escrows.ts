@@ -12,8 +12,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows',
     {
       schema: {
-        description: 'Register a newly created on-chain escrow',
-        tags: ['escrows'],
         body: {
           type: 'object',
           required: ['contractId', 'escrowId', 'buyer', 'seller', 'arbiter', 'tokenAddress', 'amount', 'txHash'],
@@ -24,7 +22,7 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
             seller: { type: 'string', description: 'Seller Stellar public key' },
             arbiter: { type: 'string', description: 'Arbiter Stellar public key' },
             tokenAddress: { type: 'string', description: 'SAC token contract address' },
-            amount: { type: 'string', description: 'Escrow amount in token's smallest unit' },
+            amount: { type: 'string', description: "Escrow amount in token's smallest unit" },
             txHash: { type: 'string', description: 'Stellar transaction hash of initialize()' },
           },
         },
@@ -65,8 +63,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows',
     {
       schema: {
-        description: 'List all tracked escrows',
-        tags: ['escrows'],
         querystring: {
           type: 'object',
           properties: {
@@ -92,8 +88,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows/party/:publicKey',
     {
       schema: {
-        description: 'Fetch all pending escrows for a specific Stellar public key',
-        tags: ['escrows'],
         params: {
           type: 'object',
           required: ['publicKey'],
@@ -116,8 +110,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows/:id',
     {
       schema: {
-        description: 'Fetch a single escrow by internal ID',
-        tags: ['escrows'],
         params: {
           type: 'object',
           required: ['id'],
@@ -142,8 +134,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows/:id/status',
     {
       schema: {
-        description: 'Update off-chain escrow status after on-chain state change',
-        tags: ['escrows'],
         params: {
           type: 'object',
           required: ['id'],
@@ -180,8 +170,6 @@ export async function escrowRoutes(fastify: FastifyInstance): Promise<void> {
     '/escrows/decode-xdr',
     {
       schema: {
-        description: 'Decode a raw Stellar XDR transaction envelope',
-        tags: ['utilities'],
         body: {
           type: 'object',
           required: ['xdr'],
