@@ -12,7 +12,7 @@
 //!
 //! ## Architecture Overview
 //!
-//! ```
+//! ```text
 //! ┌──────────────────────────────────────────┐
 //! │  Escrow Contract (Billions)              │
 //! │                                          │
