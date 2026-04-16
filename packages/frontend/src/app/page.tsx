@@ -3,8 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   isConnected,
-  getPublicKey,
-  signTransaction,
+  requestAccess,
 } from '@stellar/freighter-api';
 import { WalletHeader } from '@/components/WalletHeader';
 import { EscrowList } from '@/components/EscrowList';
@@ -32,8 +31,11 @@ export default function DashboardPage() {
         setError('Freighter wallet is not installed. Please install the Freighter browser extension.');
         return;
       }
-      const pub = await getPublicKey();
-      setWalletAddress(pub);
+      const pub = await requestAccess();
+      if (pub.error) {
+        throw new Error(pub.error);
+      }
+      setWalletAddress(pub.address);
     } catch (err) {
       setError('Failed to connect wallet: ' + (err as Error).message);
     } finally {
